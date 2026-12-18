@@ -1,1510 +1,362 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Kife, Le service qu'il vous faut, maintenant</title>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --orange: #FF5C00;
-      --orange-light: #FF7A2B;
-      --orange-dim: #FF5C0018;
-      --black: #0D0D0D;
-      --dark: #1A1A1A;
-      --mid: #2E2E2E;
-      --grey: #888;
-      --light: #F5F5F5;
-      --white: #FFFFFF;
-      --green: #25D366;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--black);
-      color: var(--white);
-      overflow-x: hidden;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 24px;
-      background: rgba(13,13,13,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #ffffff10;
-    }
-
-    .logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.5px;
-    }
-
-    .logo span { color: var(--orange); }
-
-    .nav-cta {
-      background: var(--orange);
-      color: var(--white);
-      border: none;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .nav-cta:hover { background: var(--orange-light); }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 60px;
-      padding: 120px 40px 80px;
-      text-align: left;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, #FF5C0030 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--orange-dim);
-      border: 1px solid #FF5C0040;
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 13px;
-      color: var(--orange);
-      font-weight: 500;
-      margin-bottom: 32px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--orange);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.3); }
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(36px, 8vw, 72px);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      margin-bottom: 24px;
-      max-width: 800px;
-    }
-
-    h1 em {
-      font-style: normal;
-      color: var(--orange);
-    }
-
-    .hero-sub {
-      font-size: clamp(16px, 3vw, 20px);
-      color: var(--grey);
-      max-width: 520px;
-      line-height: 1.6;
-      margin-bottom: 48px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--orange);
-      color: var(--white);
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-      transition: transform 0.2s, background 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
-
-    .btn-whatsapp {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--green);
-      color: var(--white);
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      text-decoration: none;
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .btn-whatsapp:hover { opacity: 0.9; transform: translateY(-2px); }
-
-    .hero-note {
-      font-size: 13px;
-      color: #555;
-      margin-top: 8px;
-    }
-
-    /* WHATSAPP DEMO */
-    .demo-section {
-      padding: 80px 24px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 700;
-      letter-spacing: -1px;
-      margin-bottom: 48px;
-      line-height: 1.1;
-    }
-
-    .whatsapp-phone {
-      background: #111;
-      border: 1px solid #2a2a2a;
-      border-radius: 24px;
-      overflow: hidden;
-      max-width: 380px;
-      margin: 0 auto;
-      box-shadow: 0 40px 80px #00000080;
-    }
-
-    .phone-header {
-      background: #1f2c34;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .phone-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-
-    .phone-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      font-size: 15px;
-    }
-
-    .phone-status {
-      font-size: 12px;
-      color: var(--green);
-    }
-
-    .phone-body {
-      background: #0b141a;
-      padding: 20px 16px;
-      min-height: 340px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .msg {
-      max-width: 80%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUp 0.4s forwards;
-    }
-
-    .msg-user {
-      background: #005c4b;
-      align-self: flex-end;
-      border-radius: 12px 12px 2px 12px;
-    }
-
-    .msg-vitfe {
-      background: #1f2c34;
-      align-self: flex-start;
-      border-radius: 12px 12px 12px 2px;
-    }
-
-    .msg-time {
-      font-size: 11px;
-      color: #ffffff50;
-      margin-top: 4px;
-      text-align: right;
-    }
-
-    .msg:nth-child(1) { animation-delay: 0.2s; }
-    .msg:nth-child(2) { animation-delay: 0.8s; }
-    .msg:nth-child(3) { animation-delay: 1.6s; }
-    .msg:nth-child(4) { animation-delay: 2.4s; }
-    .msg:nth-child(5) { animation-delay: 3.2s; }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* HOW IT WORKS */
-    .how-section {
-      padding: 80px 24px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 2px;
-      background: #1a1a1a;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .step {
-      background: var(--dark);
-      padding: 36px 28px;
-      position: relative;
-    }
-
-    .step-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--orange);
-      opacity: 0.3;
-      line-height: 1;
-      margin-bottom: 16px;
-    }
-
-    .step-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .step-desc {
-      font-size: 14px;
-      color: var(--grey);
-      line-height: 1.6;
-    }
-
-    /* CATEGORIES */
-    .categories-section {
-      padding: 80px 24px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
-    }
-
-    .category-card {
-      background: var(--dark);
-      border: 1px solid #2a2a2a;
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-      transition: border-color 0.2s, transform 0.2s;
-      cursor: default;
-    }
-
-    .category-card:hover {
-      border-color: var(--orange);
-      transform: translateY(-4px);
-    }
-
-    .category-icon {
-      font-size: 32px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .category-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--light);
-    }
-
-    /* PROVIDER SIGNUP */
-    .signup-section {
-      padding: 80px 24px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .signup-card {
-      background: var(--dark);
-      border: 1px solid #2a2a2a;
-      border-radius: 24px;
-      padding: 48px 40px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--grey);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    input, select {
-      width: 100%;
-      background: #111;
-      border: 1px solid #2a2a2a;
-      border-radius: 10px;
-      padding: 14px 16px;
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-      appearance: none;
-    }
-
-    input:focus, select:focus { border-color: var(--orange); }
-
-    select option { background: #1a1a1a; }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .btn-submit {
-      width: 100%;
-      background: var(--orange);
-      color: var(--white);
-      border: none;
-      padding: 16px;
-      border-radius: 12px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .btn-submit:hover { background: var(--orange-light); transform: translateY(-1px); }
-
-    .form-note {
-      text-align: center;
-      font-size: 13px;
-      color: #444;
-      margin-top: 16px;
-    }
-
-    /* SUCCESS */
-    .success-msg {
-      display: none;
-      text-align: center;
-      padding: 32px;
-    }
-
-    .success-msg .check {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-
-    .success-msg h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .success-msg p {
-      color: var(--grey);
-      font-size: 15px;
-    }
-
-    /* STATS */
-    .stats-section {
-      padding: 60px 24px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      background: #1a1a1a;
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .stat {
-      background: var(--dark);
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(28px, 5vw, 48px);
-      font-weight: 700;
-      color: var(--orange);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--grey);
-      line-height: 1.4;
-    }
-
-    /* FOOTER */
-    footer {
-      border-top: 1px solid #1a1a1a;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .footer-logo {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .footer-logo span { color: var(--orange); }
-
-    .footer-sub {
-      font-size: 13px;
-      color: #444;
-    }
-
-    /* COUNTRIES */
-    .countries {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-      margin-bottom: 48px;
-    }
-
-    .country {
-      background: #1a1a1a;
-      border: 1px solid #2a2a2a;
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 13px;
-      color: var(--grey);
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    /* DIVIDER */
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #2a2a2a, transparent);
-      margin: 0 24px;
-    }
-
-    /* ABOUT SECTION */
-  .about-section {
-    padding: 80px 24px;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .about-card {
-    background: var(--dark);
-    border: 1px solid #2a2a2a;
-    border-radius: 24px;
-    padding: 48px 40px;
-    display: flex;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .about-photo {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center top;
-    border: 3px solid var(--orange);
-    flex-shrink: 0;
-  }
-
-  .about-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--orange-dim);
-    border: 1px solid #FF5C0040;
-    border-radius: 100px;
-    padding: 4px 12px;
-    font-size: 12px;
-    color: var(--orange);
-    font-weight: 600;
-    font-family: 'Space Grotesk', sans-serif;
-    margin-bottom: 12px;
-  }
-
-  .about-name {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .about-title {
-    font-size: 13px;
-    color: var(--grey);
-    margin-bottom: 20px;
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  .about-text {
-    font-size: 15px;
-    color: #aaa;
-    line-height: 1.8;
-  }
-
-  .about-text strong {
-    color: var(--white);
-  }
-
-  /* PROVIDER CARD IN DEMO */
-  .provider-card {
-    align-self: flex-start;
-    background: #1f2c34;
-    border-radius: 12px;
-    padding: 12px;
-    width: 88%;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .provider-card-photo {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
-    object-fit: cover;
-    object-position: center top;
-    flex-shrink: 0;
-  }
-
-  .provider-card-info { flex: 1; }
-
-  .provider-card-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
-    font-family: 'Space Grotesk', sans-serif;
-  }
-
-  .provider-card-job {
-    font-size: 11px;
-    color: #999;
-    margin: 2px 0;
-  }
-
-  .provider-card-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: #0f3d2e;
-    color: #4ade80;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 100px;
-    margin-top: 4px;
-  }
-
-  .provider-card-badge i { font-size: 11px; }
-
-  .provider-card-rating {
-    font-size: 11px;
-    color: #FFB800;
-    margin-top: 4px;
-  }
-
-  /* FAQ */
-  .faq-item {
-    background: var(--dark);
-    padding: 24px 28px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .faq-item:hover { background: #222; }
-
-  .faq-question {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-    color: var(--white);
-  }
-
-  .faq-icon {
-    color: var(--orange);
-    font-size: 22px;
-    font-weight: 300;
-    transition: transform 0.2s;
-    flex-shrink: 0;
-    margin-left: 16px;
-  }
-
-  .faq-answer {
-    display: none;
-    margin-top: 14px;
-    font-size: 14px;
-    color: var(--grey);
-    line-height: 1.7;
-  }
-
-  .faq-item.open .faq-answer { display: block; }
-  .faq-item.open .faq-icon { transform: rotate(45deg); }
-
-  @media (max-width: 700px) {
-    .about-card {
-      flex-direction: column;
-      text-align: center;
-      padding: 32px 24px;
-    }
-  }
-
-  @media (max-width: 600px) {
-      .form-row { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: 1fr; }
-      .signup-card { padding: 32px 24px; }
-      h1 { letter-spacing: -1px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Kife, Le service qu'il vous faut, maintenant</title>
+<meta name="description" content="Kife met en contact les habitants de Dakar avec des prestataires approuvés : mécanicien, plombier, électricien, frigoriste, couturier. Gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FBF5EA;color:#1B1A17;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0}
+a{color:#0E5A3A}
+.stripe{height:6px;background:linear-gradient(90deg,#0E5A3A 0 33.33%,#F2C230 33.33% 66.66%,#C8261D 66.66% 100%)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.02em}
+.logo span{font-size:14px;color:#5C574D}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:20px;font-size:15px}
+nav a.plain{color:#1B1A17;text-decoration:none}
+nav a.plain:hover{text-decoration:underline}
+.lang{min-height:44px;padding:0 14px;border:1px solid #CDBFA5;border-radius:100px;background:transparent;color:#1B1A17;font-size:14px;font-weight:600;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:100px;background:#0E5A3A;color:#fff;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#08402A;color:#fff}
+.btn.line{background:transparent;color:#1B1A17;border:2px solid #1B1A17}
+.btn.line:hover{background:#1B1A17;color:#FBF5EA}
+.btn.big{min-height:52px;font-size:17px;padding:0 26px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:40px 24px 72px;max-width:1120px;margin:0 auto}
+.hero .l{flex:1 1 460px;min-width:0}
+.hero .r{flex:1 1 360px;min-width:0;max-width:460px}
+.tag{display:inline-block;margin:0 0 20px;padding:6px 14px;border-radius:100px;background:#F2E8D5;font-size:14px;font-weight:600}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-0.03em;margin:0 0 24px}
+.hl{color:#B93A08}
+.sub{margin:0 0 32px;font-size:19px;line-height:1.55;color:#4A463E;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.note{margin:20px 0 0;font-size:15px;color:#5C574D}
+.panel{position:relative;width:100%;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background-color:#E6D6B8;background-image:repeating-linear-gradient(45deg,rgba(14,90,58,.09) 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,rgba(185,58,8,.07) 0 2px,transparent 2px 22px)}
+.panel img,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chat{width:100%;position:relative;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 32px rgba(27,26,23,.14);border:1px solid #EADFC8}
+.chat .ch{display:flex;align-items:center;gap:12px;margin:-8px -8px 16px;padding:0 0 14px;border-bottom:1px solid #EFE5D0}
+.chat .av{width:42px;height:42px;border-radius:50%;background:#B93A08;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.chat .ch b{display:block;font-size:16px}
+.chat .ch span{font-size:13px;color:#0E7A4A}
+.chat .ch span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1FAF6B;margin-right:6px}
+.pc{align-self:flex-start;display:flex;gap:12px;align-items:center;background:#F2E8D5;border-radius:16px;padding:10px 14px 10px 10px}
+.pc .pp{width:56px;height:56px;border-radius:12px;background:#D9C7A0;overflow:hidden;flex:none}
+.pc .pp img{width:100%;height:100%;object-fit:cover;display:block}
+.pc b{display:block;font-size:16px}
+.pc span{display:block;font-size:14px;color:#5C574D}
+.pc em{display:inline-block;font-style:normal;font-size:12px;font-weight:600;color:#0E5A3A;background:#D5EBDD;border-radius:100px;padding:2px 10px;margin:4px 0}
+.pc i{display:block;font-style:normal;font-size:13px;color:#B7790A}
+.chat small{display:block;margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5C574D}
+.chat div.b{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
+.me{align-self:flex-end;background:#0E5A3A;color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px}
+.bot{align-self:flex-start;background:#F2E8D5;padding:10px 14px;border-radius:16px 16px 16px 4px}
+section.sand{background:#F2E8D5}
+.sec{padding:80px 24px;max-width:1120px;margin:0 auto}
+h2{font-size:clamp(32px,4.5vw,44px);margin:0 0 12px}
+.lead{margin:0 0 40px;font-size:18px;color:#4A463E;max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.step{flex:1 1 280px;min-width:0;background:#FBF5EA;border-radius:20px;padding:28px}
+.step .n{width:40px;height:40px;border-radius:50%;background:#1B1A17;color:#FBF5EA;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;margin-bottom:20px}
+.step h3{font-size:22px;margin:0 0 8px}
+.step p{margin:0;font-size:16px;line-height:1.55;color:#4A463E}
+.cats{display:flex;flex-wrap:wrap;gap:24px}
+.cat{flex:1 1 300px;min-width:0}
+.ph img.art{object-fit:contain;mix-blend-mode:multiply;padding:8px;box-sizing:border-box}
+.ph{position:relative;width:100%;aspect-ratio:4/3;background:#E6D6B8;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cat h3{font-size:21px;margin:14px 0 4px}
+.cat p{margin:0;font-size:15px;color:#4A463E}
+.more{margin:32px 0 0;font-size:16px;color:#4A463E}
+.center{text-align:center}
+.eyebrow{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5C574D}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.pill{padding:10px 18px;border-radius:100px;background:#F2E8D5;font-size:15px;font-weight:500}
+.pro{background:#0E5A3A}
+.pro .in{max-width:1120px;margin:0 auto;padding:80px 24px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.pro .t{flex:1 1 360px;min-width:0;color:#fff}
+.pro h2{color:#fff;font-size:clamp(32px,4.5vw,48px);line-height:1.1;margin:0 0 16px}
+.pro p{margin:0 0 12px;font-size:18px;line-height:1.55;color:#E5F0EA}
+.form{flex:1 1 380px;min-width:0;background:#FBF5EA;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.form label{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.form input,.form select{width:100%;min-height:48px;padding:0 14px;border:1px solid #CDBFA5;border-radius:12px;background:#fff;font-size:16px;color:#1B1A17;font-family:inherit}
+.form input:focus,.form select:focus{outline:3px solid #F2C230;outline-offset:1px}
+.two{display:flex;flex-wrap:wrap;gap:16px}
+.two>div{flex:1 1 160px;min-width:0}
+.submit{min-height:52px;border:0;border-radius:100px;background:#B93A08;color:#fff;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+.submit:hover{background:#8F2D06}
+.submit:disabled{opacity:.6;cursor:wait}
+.fnote{margin:0;font-size:14px;color:#5C574D;text-align:center}
+.err{margin:0;font-size:15px;color:#B3261E;font-weight:600;min-height:0}
+#success{display:none;flex:1 1 380px;min-width:0;background:#FBF5EA;border-radius:24px;padding:32px}
+#success h3{font-size:28px;margin:0 0 8px}
+#success p{margin:0 0 10px;font-size:17px;line-height:1.5;color:#2E2B26}
+.about{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.about .pic{flex:0 1 300px;width:100%;max-width:300px;aspect-ratio:1/1;border-radius:24px;background:#E6D6B8;overflow:hidden}
+.about .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.about .tx{flex:1 1 400px;min-width:0}
+.about h2{font-size:clamp(30px,4vw,40px);margin:0 0 20px}
+.about p{margin:0 0 14px;font-size:18px;line-height:1.6;color:#2E2B26}
+.faq{max-width:820px;margin:0 auto;padding:80px 24px}
+details{border-top:1px solid #CDBFA5;padding:20px 0}
+details:last-of-type{border-bottom:1px solid #CDBFA5}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .plus{font-size:26px;line-height:1;transition:transform .2s}
+details[open] .plus{transform:rotate(45deg)}
+details p{margin:12px 0 0;font-size:16px;line-height:1.6;color:#4A463E}
+.contact{display:flex;flex-wrap:wrap;gap:20px}
+.contact>div{flex:1 1 280px;min-width:0;background:#fff;border-radius:20px;padding:24px}
+.contact small{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:#5C574D}
+.contact a{font-size:17px;font-weight:600;word-break:break-all}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:32px;padding-bottom:40px;font-size:14px;color:#5C574D}
+footer b{font-family:'Space Grotesk',sans-serif;font-size:18px;color:#1B1A17}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary .plus{transition:none}}
+</style>
 </head>
 <body>
-
-  <!-- NAV -->
+<div class="stripe"></div>
+<header><div class="wrap">
+  <div class="logo"><b>Kife</b><span>qui fait</span></div>
   <nav>
-    <div class="logo">Ki<span>fe</span></div>
-    <div style="display:flex; gap:12px; align-items:center;">
-      <a href="#faq" style="font-family:'Space Grotesk',sans-serif; font-size:14px; color:#888; text-decoration:none;" data-fr="FAQ" data-en="FAQ">FAQ</a>
-      <button onclick="toggleLang()" id="lang-btn" style="background:#1a1a1a; border:1px solid #2a2a2a; color:#fff; padding:8px 14px; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:13px; cursor:pointer;">🌍 EN</button>
-      <a href="#signup" class="nav-cta" data-i18n="nav-join">Rejoindre Kife</a>
-    </div>
+    <a class="plain" href="#comment" data-i18n="nav-how">Comment ça marche</a>
+    <a class="plain" href="#services" data-i18n="nav-svc">Services</a>
+    <a class="plain" href="#faq" data-i18n="nav-faq">FAQ</a>
+    <button type="button" class="lang" id="lang-btn" onclick="toggleLang()">FR | EN</button>
+    <a class="btn" href="https://t.me/Kife_Sn_bot" data-i18n="nav-cta">Ouvrir sur Telegram</a>
   </nav>
+</div></header>
 
-  <!-- HERO -->
-  <section class="hero" style="min-height:100vh; display:flex; align-items:center; justify-content:center; gap:60px; padding:120px 40px 80px; flex-wrap:wrap; position:relative; overflow:hidden;">
-
-    <!-- Glow -->
-    <div style="position:absolute; top:-150px; left:40%; width:500px; height:500px; background:radial-gradient(circle, rgba(255,92,0,0.12) 0%, transparent 70%); pointer-events:none;"></div>
-
-    <!-- Left: Text -->
-    <div style="flex:1; min-width:280px; max-width:480px; z-index:1;">
-      <div class="hero-badge" data-i18n="hero-badge" style="opacity:0; animation:fadeUp 0.5s 0.2s forwards;">Disponible partout en Afrique de l'Ouest</div>
-      <h1 data-i18n="hero-h1" style="opacity:0; animation:fadeUp 0.5s 0.4s forwards;">Besoin d'aide ?<br /><em>Un message suffit.</em></h1>
-      <p class="hero-sub" data-i18n="hero-sub" style="opacity:0; animation:fadeUp 0.5s 0.6s forwards;">
-        Envoyez votre problème sur Telegram. Kife vous met en contact avec le bon prestataire près de chez vous : mécanicien, électricien, plombier, couturier et bien plus.
-      </p>
-      <div class="hero-actions" style="opacity:0; animation:fadeUp 0.5s 0.8s forwards;">
-        <a href="https://t.me/Kife_Sn_bot" class="btn-whatsapp">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 14.173l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.386z"/></svg>
-          <span data-i18n="hero-btn-tg">Essayer sur Telegram</span>
-        </a>
-        <a href="#signup" class="btn-primary" data-i18n="hero-btn-provider">Je suis prestataire →</a>
-        <p class="hero-note" data-i18n="hero-note">100% gratuit · Fonctionne sur Telegram</p>
+<main>
+<section class="hero">
+  <div class="l">
+    <p class="tag" data-i18n="hero-tag">Lancement à Dakar</p>
+    <h1 data-i18n="hero-h1">Besoin d'un réparateur à Dakar&nbsp;? <span class="hl">Écrivez&#8209;nous.</span></h1>
+    <p class="sub" data-i18n="hero-sub">Mécanicien, plombier, électricien, frigoriste, couturier. Décrivez le problème sur Telegram et un prestataire approuvé vous répond. Gratuit pour vous.</p>
+    <div class="cta">
+      <a class="btn big" href="https://t.me/Kife_Sn_bot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span data-i18n="hero-b1">Écrire sur Telegram</span></a>
+      <a class="btn big line" href="#prestataires" data-i18n="hero-b2">Je suis prestataire</a>
+    </div>
+    <p class="note" data-i18n="hero-note">Pas d'application à installer. Vous payez directement le prestataire.</p>
+  </div>
+  <div class="r">
+    <div class="chat">
+      <div class="ch"><div class="av">K</div><div><b>@Kife_Sn_bot</b><span data-i18n="chat-online">En ligne</span></div></div>
+      <small data-i18n="chat-label">Exemple de conversation</small>
+      <div class="b">
+        <div class="me" data-i18n="chat-1">Mon frigo s'est gâté ce matin 😩</div>
+        <div class="bot" data-i18n="chat-2">🔍 Compris ! Je cherche un technicien frigo près de vous. Quel est votre quartier ?</div>
+        <div class="me" data-i18n="chat-3">Plateau</div>
+        <div class="bot" data-i18n="chat-4">✅ Trouvé ! 3 techniciens disponibles. Iba Diallo arrive dans ~20 min. Confirmer ?</div>
+        <div class="pc"><div class="pp"><img src="https://github.com/ibadiallo/vitfe/blob/main/Image.jpg?raw=true" alt="" onerror="this.remove()"></div><div><b>Iba Diallo</b><span data-i18n="chat-cat">Frigo / Clim</span><em data-i18n="chat-badge">Approuvé</em><i>★★★★★ 4.8 (32)</i></div></div>
+        <div class="me" data-i18n="chat-5">Oui, confirmer ✅</div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Right: Animated Phone -->
-    <div style="flex-shrink:0; opacity:0; animation:fadeUp 0.6s 0.5s forwards; z-index:1;">
-      <div style="width:260px; background:#111; border-radius:28px; border:1px solid #222; overflow:hidden; box-shadow:0 40px 80px rgba(0,0,0,0.6);">
-        <!-- Phone header -->
-        <div style="background:#1f2c34; padding:14px 16px; display:flex; align-items:center; gap:10px;">
-          <div style="width:34px; height:34px; border-radius:50%; background:#FF5C00; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:white; flex-shrink:0;">V</div>
-          <div>
-            <div style="font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; color:white;">@Kife_Sn_bot</div>
-            <div style="font-size:11px; color:#25D366;" id="hero-online">● En ligne</div>
-          </div>
-        </div>
-        <!-- Chat body -->
-        <div style="background:#0b141a; padding:16px 12px; min-height:340px; display:flex; flex-direction:column; gap:10px;">
+<section class="sand" id="comment"><div class="sec">
+  <h2 data-i18n="how-t">Comment ça marche</h2>
+  <p class="lead" data-i18n="how-s">Trois étapes. Tout se passe dans la conversation.</p>
+  <div class="row">
+    <div class="step"><div class="n">1</div><h3 data-i18n="s1-t">Vous écrivez</h3><p data-i18n="s1-d">Dites ce qui ne va pas et où vous êtes. En français ou en anglais.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-i18n="s2-t">Un prestataire accepte</h3><p data-i18n="s2-d">Les prestataires approuvés de la bonne catégorie reçoivent votre demande. Le premier qui accepte vous est confirmé.</p></div>
+    <div class="step"><div class="n">3</div><h3 data-i18n="s3-t">Il vient chez vous</h3><p data-i18n="s3-d">Vous convenez du prix avec lui. Après le service, vous le notez. Kife ne prend aucune commission.</p></div>
+  </div>
+</div></section>
 
-          <div id="hm1" style="max-width:82%; padding:9px 13px; border-radius:10px 10px 2px 10px; font-size:13px; color:white; background:#005c4b; align-self:flex-end; opacity:0; transition:opacity 0.4s, transform 0.4s; transform:translateY(8px);" data-i18n-hero="hero-chat-1">Mon frigo s'est gaté 😩</div>
-
-          <div id="ht1" style="display:flex; gap:4px; align-items:center; background:#1f2c34; padding:9px 13px; border-radius:10px 10px 10px 2px; align-self:flex-start; opacity:0; width:52px;">
-            <div class="chat-dot"></div><div class="chat-dot" style="animation-delay:0.2s"></div><div class="chat-dot" style="animation-delay:0.4s"></div>
-          </div>
-
-          <div id="hm2" style="max-width:85%; padding:9px 13px; border-radius:10px 10px 10px 2px; font-size:13px; color:white; background:#1f2c34; align-self:flex-start; opacity:0; transition:opacity 0.4s, transform 0.4s; transform:translateY(8px);" data-i18n-hero="hero-chat-2">🔍 Quelle est votre ville ?</div>
-
-          <div id="hm3" style="max-width:82%; padding:9px 13px; border-radius:10px 10px 2px 10px; font-size:13px; color:white; background:#005c4b; align-self:flex-end; opacity:0; transition:opacity 0.4s, transform 0.4s; transform:translateY(8px);" data-i18n-hero="hero-chat-3">Dakar, Plateau</div>
-
-          <div id="ht2" style="display:flex; gap:4px; align-items:center; background:#1f2c34; padding:9px 13px; border-radius:10px 10px 10px 2px; align-self:flex-start; opacity:0; width:52px;">
-            <div class="chat-dot"></div><div class="chat-dot" style="animation-delay:0.2s"></div><div class="chat-dot" style="animation-delay:0.4s"></div>
-          </div>
-
-          <!-- Provider card -->
-          <div id="hm4" style="align-self:flex-start; background:#1f2c34; border-radius:10px; padding:10px; width:88%; display:flex; gap:8px; align-items:flex-start; opacity:0; transition:opacity 0.4s, transform 0.4s; transform:translateY(8px);">
-            <img src="https://github.com/ibadiallo/vitfe/blob/main/Image.jpg?raw=true" style="width:44px; height:44px; border-radius:6px; object-fit:cover; object-position:center top; flex-shrink:0;" />
-            <div>
-              <div style="font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:white;">Iba Diallo</div>
-              <div style="font-size:11px; color:#888; margin:2px 0;" data-i18n-hero="hero-card-job">Technicien Frigo/Clim</div>
-              <div style="display:inline-flex; align-items:center; gap:3px; background:#0f3d2e; color:#4ade80; font-size:10px; padding:2px 7px; border-radius:100px; margin-top:3px;" data-i18n-hero="hero-card-verified">✓ Vérifié</div>
-              <div style="font-size:10px; color:#FFB800; margin-top:3px;">★★★★★ 4.8 (32)</div>
-            </div>
-          </div>
-
-          <div id="hm5" style="max-width:82%; padding:9px 13px; border-radius:10px 10px 2px 10px; font-size:13px; color:white; background:#005c4b; align-self:flex-end; opacity:0; transition:opacity 0.4s, transform 0.4s; transform:translateY(8px);" data-i18n-hero="hero-chat-5">Oui, confirmer ✅</div>
-
-        </div>
-      </div>
+<section class="sec" id="services" style="padding-bottom:40px">
+  <h2 data-i18n="svc-t">Ce que vous pouvez demander</h2>
+  <p class="lead" data-i18n="svc-s">Des gens de métier, près de chez vous.</p>
+  <div class="cats">
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg><img src="photos/mecanicien.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c1-t">Mécanicien</h3>
+      <p data-i18n="c1-d">Pannes et entretien de votre véhicule.</p>
     </div>
-
-  </section>
-
-  <style>
-    @keyframes fadeUp {
-      from { opacity:0; transform:translateY(14px); }
-      to { opacity:1; transform:translateY(0); }
-    }
-    .chat-dot {
-      width:5px; height:5px; border-radius:50%; background:#555;
-      animation:chatBounce 1.2s infinite;
-    }
-    @keyframes chatBounce {
-      0%,60%,100% { transform:translateY(0); }
-      30% { transform:translateY(-4px); background:#888; }
-    }
-  </style>
-
-  <script>
-    function heroShow(id, delay) {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-      }, delay);
-    }
-    function heroHide(id, delay) {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(8px)';
-      }, delay);
-    }
-
-    function runHeroChat() {
-      heroShow('hm1', 500);
-      heroShow('ht1', 1100);
-      heroHide('ht1', 1900);
-      heroShow('hm2', 2000);
-      heroShow('hm3', 2800);
-      heroShow('ht2', 3400);
-      heroHide('ht2', 4400);
-      heroShow('hm4', 4500);
-      heroShow('hm5', 5500);
-      setTimeout(resetHeroChat, 8000);
-    }
-
-    function resetHeroChat() {
-      ['hm1','hm2','hm3','hm4','hm5','ht1','ht2'].forEach(id => heroHide(id, 0));
-      setTimeout(runHeroChat, 600);
-    }
-
-    setTimeout(runHeroChat, 800);
-
-    // Hook into i18n toggle for hero chat bubbles
-    const heroTranslations = {
-      fr: {
-        'hero-online': '● En ligne',
-        'hero-chat-1': "Mon frigo s'est gaté 😩",
-        'hero-chat-2': "🔍 Quelle est votre ville ?",
-        'hero-chat-3': "Dakar, Plateau",
-        'hero-chat-5': "Oui, confirmer ✅",
-        'hero-card-job': "Technicien Frigo/Clim",
-        'hero-card-verified': "✓ Vérifié"
-      },
-      en: {
-        'hero-online': '● Online',
-        'hero-chat-1': "My fridge broke down 😩",
-        'hero-chat-2': "🔍 What is your city?",
-        'hero-chat-3': "Dakar, Plateau",
-        'hero-chat-5': "Yes, confirm ✅",
-        'hero-card-job': "Fridge/AC Technician",
-        'hero-card-verified': "✓ Verified"
-      }
-    };
-
-    const _origToggle = typeof toggleLang === 'function' ? toggleLang : null;
-    function updateHeroChatLang(lang) {
-      document.querySelectorAll('[data-i18n-hero]').forEach(el => {
-        const key = el.getAttribute('data-i18n-hero');
-        if (heroTranslations[lang] && heroTranslations[lang][key]) {
-          el.textContent = heroTranslations[lang][key];
-        }
-      });
-      const onlineEl = document.getElementById('hero-online');
-      if (onlineEl && heroTranslations[lang]) onlineEl.textContent = heroTranslations[lang]['hero-online'];
-    }
-
-    const origToggleLang = window.toggleLang;
-    window.toggleLang = function() {
-      if (origToggleLang) origToggleLang();
-      const lang = document.getElementById('lang-btn').textContent.includes('FR') ? 'en' : 'fr';
-      updateHeroChatLang(lang);
-    };
-  </script>
-
-  <div class="divider"></div>
-
-  <!-- STATS -->
-  <section class="stats-section">
-    <div class="stats-grid">
-      <div class="stat">
-        <div class="stat-number">400M+</div>
-        <div class="stat-label" data-i18n="stat-1-label">personnes en Afrique de l'Ouest</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">1 msg</div>
-        <div class="stat-label" data-i18n="stat-2-label">pour trouver n'importe quel service</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number">0 CFA</div>
-        <div class="stat-label" data-i18n="stat-3-label">pour les utilisateurs</div>
-      </div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7"/></svg><img src="photos/frigo.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c2-t">Frigo et climatisation</h3>
+      <p data-i18n="c2-d">Réparation et entretien.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- DEMO -->
-  <section class="demo-section">
-    <div class="section-label" data-i18n="demo-label">Comment ça marche</div>
-    <div class="section-title" data-i18n="demo-title">Envoyez,<br/>on s'occupe du reste.</div>
-    <div class="whatsapp-phone">
-      <div class="phone-header">
-        <div class="phone-avatar">V</div>
-        <div>
-          <div class="phone-name">@Kife_Sn_bot</div>
-          <div class="phone-status">● En ligne</div>
-        </div>
-      </div>
-      <div class="phone-body">
-        <div class="msg msg-user"><span data-i18n="demo-msg-1">Mon frigo s'est gaté ce matin 😩</span><div class="msg-time">08:42</div></div>
-        <div class="msg msg-vitfe"><span data-i18n="demo-msg-2">🔍 Compris ! Je cherche un technicien frigo près de vous. Quelle est votre ville ?</span><div class="msg-time">08:42</div></div>
-        <div class="msg msg-user"><span data-i18n="demo-msg-3">Dakar, Plateau</span><div class="msg-time">08:43</div></div>
-        <div class="msg msg-vitfe"><span data-i18n="demo-msg-4">✅ Trouvé ! 3 techniciens disponibles. Iba Diallo arrive dans ~20 min. Confirmer ?</span><div class="msg-time">08:43</div></div>
-        <div class="provider-card">
-          <img src="https://github.com/ibadiallo/vitfe/blob/main/Image.jpg?raw=true" alt="Iba Diallo" class="provider-card-photo" />
-          <div class="provider-card-info">
-            <div class="provider-card-name">Iba Diallo</div>
-            <div class="provider-card-job" data-i18n="cat-fridge">Frigo / Clim</div>
-            <div class="provider-card-badge"><i class="ti ti-check"></i> <span data-i18n="provider-verified">Vérifié</span></div>
-            <div class="provider-card-rating">★★★★★ 4.8 (32)</div>
-          </div>
-        </div>
-        <div class="msg msg-user"><span data-i18n="demo-msg-5">Oui, confirmer ✅</span><div class="msg-time">08:44</div></div>
-      </div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><img src="photos/electricien.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c3-t">Électricien</h3>
+      <p data-i18n="c3-d">Installation et dépannage.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- HOW IT WORKS -->
-  <section class="how-section">
-    <div class="section-label" data-i18n="steps-label">Le processus</div>
-    <div class="section-title" data-i18n="steps-title">Simple.<br/>Rapide. Fiable.</div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title" data-i18n="step-1-title">Décrivez votre besoin</div>
-        <div class="step-desc" data-i18n="step-1-desc">En français, en wolof, en anglais, peu importe. Kife comprend tout.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title" data-i18n="step-2-title">Kife trouve le bon prestataire</div>
-        <div class="step-desc" data-i18n="step-2-desc">L'IA identifie le bon service et contacte les prestataires vérifiés près de chez vous.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-title" data-i18n="step-3-title">Confirmez & c'est réglé</div>
-        <div class="step-desc" data-i18n="step-3-desc">Le prestataire se déplace chez vous. Vous payez directement. Kife ne prend aucune commission.</div>
-      </div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0z"/></svg><img src="photos/plombier.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c4-t">Plombier</h3>
+      <p data-i18n="c4-d">Fuites, robinets, canalisations.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- CATEGORIES -->
-  <section class="categories-section">
-    <div class="section-label" data-i18n="cat-label">Catégories</div>
-    <div class="section-title" data-i18n="cat-title">Tout service,<br/>un seul numéro.</div>
-    <div class="categories-grid">
-      <div class="category-card"><span class="category-icon">🔧</span><div class="category-name" data-i18n="cat-mechanic">Mécanicien</div></div>
-      <div class="category-card"><span class="category-icon">❄️</span><div class="category-name" data-i18n="cat-fridge">Frigo / Clim</div></div>
-      <div class="category-card"><span class="category-icon">⚡</span><div class="category-name" data-i18n="cat-electric">Électricien</div></div>
-      <div class="category-card"><span class="category-icon">🚿</span><div class="category-name" data-i18n="cat-plumber">Plombier</div></div>
-      <div class="category-card"><span class="category-icon">🪡</span><div class="category-name" data-i18n="cat-tailor">Couturier</div></div>
-      <div class="category-card"><span class="category-icon">📱</span><div class="category-name" data-i18n="cat-phone">Réparateur Tél.</div></div>
-      <div class="category-card"><span class="category-icon">🏠</span><div class="category-name" data-i18n="cat-housing">Logement</div></div>
-      <div class="category-card"><span class="category-icon">👟</span><div class="category-name" data-i18n="cat-shoes">Chaussures</div></div>
-      <div class="category-card"><span class="category-icon">🍽️</span><div class="category-name" data-i18n="cat-catering">Traiteur</div></div>
-      <div class="category-card"><span class="category-icon">🎨</span><div class="category-name" data-i18n="cat-painter">Peintre</div></div>
-      <div class="category-card"><span class="category-icon">🪵</span><div class="category-name" data-i18n="cat-carpenter">Menuisier</div></div>
-      <div class="category-card"><span class="category-icon">🛵</span><div class="category-name" data-i18n="cat-delivery">Livraison</div></div>
-      <div class="category-card"><span class="category-icon">➕</span><div class="category-name" data-i18n="cat-more">Et plus...</div></div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><img src="photos/couturier.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c5-t">Couturier</h3>
+      <p data-i18n="c5-d">Retouches et vêtements sur mesure.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- COUNTRIES -->
-  <section style="padding: 60px 24px; text-align: center; max-width: 900px; margin: 0 auto;">
-    <div class="section-label" style="text-align:center;" data-i18n="countries-label">Disponible dans</div>
-    <div class="section-title" style="text-align:center;" data-i18n="countries-title">Toute l'Afrique<br/>de l'Ouest.</div>
-    <div class="countries">
-      <div class="country">🇸🇳 Sénégal</div>
-      <div class="country">🇨🇮 Côte d'Ivoire</div>
-      <div class="country">🇬🇳 Guinée</div>
-      <div class="country">🇲🇱 Mali</div>
-      <div class="country">🇬🇲 Gambie</div>
-      <div class="country">🇧🇫 Burkina Faso</div>
-      <div class="country">🇬🇭 Ghana</div>
-      <div class="country">🇳🇬 Nigeria</div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><img src="photos/telephone.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c6-t">Réparateur téléphone</h3>
+      <p data-i18n="c6-d">Écrans, batteries et pannes.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- SIGNUP -->
-  <section class="signup-section" id="signup">
-    <div class="section-label" style="text-align:center;" data-i18n="signup-label">Prestataires</div>
-    <div class="section-title" style="text-align:center;" data-i18n="signup-title">Recevez des clients.<br/>Gratuitement.</div>
-    <div class="signup-card">
-      <div id="signup-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label data-i18n="label-firstname">Prénom</label>
-            <input type="text" id="firstName" placeholder="Iba" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="label-lastname">Nom</label>
-            <input type="text" id="lastName" placeholder="Diallo" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-phone">Numéro WhatsApp</label>
-          <input type="tel" id="phone" placeholder="+221 77 000 00 00" />
-        </div>
-        <div class="form-group">
-          <label data-i18n="label-job">Votre métier</label>
-          <select id="category">
-            <option value="" disabled selected>Choisir une catégorie</option>
-            <option>Mécanicien</option>
-            <option>Technicien Frigo / Climatisation</option>
-            <option>Électricien</option>
-            <option>Plombier</option>
-            <option>Couturier / Tailleur</option>
-            <option>Réparateur Téléphone</option>
-            <option>Menuisier</option>
-            <option>Peintre</option>
-            <option>Traiteur / Cuisinier</option>
-            <option>Vendeur Chaussures</option>
-            <option>Autre</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label data-i18n="label-city">Ville</label>
-            <input type="text" id="city" placeholder="Dakar" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="label-country">Pays</label>
-            <select id="country">
-              <option>Sénégal</option>
-              <option>Côte d'Ivoire</option>
-              <option>Guinée</option>
-              <option>Mali</option>
-              <option>Gambie</option>
-              <option>Burkina Faso</option>
-              <option>Ghana</option>
-              <option>Nigeria</option>
-              <option>Autre</option>
-            </select>
-          </div>
-        </div>
-        <button class="btn-submit" onclick="handleSubmit()" data-i18n="btn-submit">M'inscrire gratuitement →</button>
-        <p class="form-note" data-i18n="form-note">Gratuit pour toujours.</p>
-      </div>
-      <div class="success-msg" id="success-msg">
-        <div class="check">🎉</div>
-        <h3>Bienvenue sur Kife !</h3>
-        <p>Votre inscription est enregistrée!</p>
-        <br/>
-        <p><strong>Prochaines étapes:</strong></p>
-        <br/>
-        <p>1. Ouvrez Telegram et cherchez <strong>@Kife_Sn_bot</strong></p>
-        <p>2. Tapez /start pour activer votre compte</p>
-        <p>3. Écrivez-nous au <strong>+221779911506</strong> sur WhatsApp pour activer votre compte</p>
-        <br/>
-        <a href="https://t.me/Kife_Sn_bot" style="display:inline-block;background:#FF5C00;color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:8px;">Ouvrir @Kife_Sn_bot →</a>
-      </div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-30 12 12)"><path d="M1.5 9h14v3.5l-1.75 2-1.75-2-1.75 2-1.75-2-1.75 2-1.75-2-1.75 2-1.75-2z"/><path d="M15.5 7h5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-5z"/><circle cx="19" cy="10" r=".6"/></g></svg><img class=art src="photos/menuisier.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c7-t">Menuisier</h3>
+      <p data-i18n="c7-d">Portes, meubles, charpente et réparations.</p>
     </div>
-  </section>
-
-  <!-- ABOUT -->
-  <div class="divider"></div>
-  <section class="about-section">
-    <div class="section-label" style="text-align:center;" data-i18n="about-label">L'équipe</div>
-    <div class="section-title" style="text-align:center;" data-i18n="about-title">Qui est derrière<br/>Kife?</div>
-    <div class="about-card">
-      <img src="https://github.com/ibadiallo/vitfe/blob/main/Image.jpg?raw=true" alt="Iba Diallo" class="about-photo" />
-      <div>
-        <div class="about-badge" data-i18n="about-role">👤 Fondateur & CEO</div>
-        <div class="about-name">Ibrahima "Iba" Diallo</div>
-        <div class="about-title">Dakar, Sénégal 🇸🇳</div>
-        <p class="about-text" data-i18n="about-bio">
-          Je m'appelle Ibrahima, plus connu sous <strong>Iba Diallo</strong>. Né et grandi au Sénégal, j'ai toujours vécu la réalité de notre économie informelle, trouver un bon mécanicien, un plombier fiable, un électricien de confiance, ça prend des heures et ça dépend toujours du bouche-à-oreille.<br/><br/>
-          J'ai créé <strong>Kife</strong> pour changer ça. Une seule application, un seul message, et vous trouvez le bon prestataire en quelques minutes, partout en Afrique de l'Ouest.<br/><br/>
-          <strong>Kife, c'est pour nous. 🇸🇳</strong>
-        </p>
-      </div>
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h3v5h-8v4"/><rect x="10" y="15" width="4" height="6" rx="1"/></svg><img src="photos/peintre.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c8-t">Peintre</h3>
+      <p data-i18n="c8-d">Peinture intérieure et extérieure.</p>
     </div>
-  </section>
-
-  <!-- FAQ -->
-  <div class="divider"></div>
-  <section id="faq" style="padding: 80px 24px; max-width: 900px; margin: 0 auto;">
-    <div class="section-label" style="text-align:center;" data-i18n="faq-label">FAQ</div>
-    <div class="section-title" style="text-align:center;" data-i18n="faq-title">Questions<br/>fréquentes.</div>
-    <div style="margin-top: 40px; display: flex; flex-direction: column; gap: 2px; background: #1a1a1a; border-radius: 20px; overflow: hidden;">
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q1">C'est vraiment gratuit?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a1">Oui, Kife est 100% gratuit pour les utilisateurs. Les prestataires peuvent également s'inscrire gratuitement. Chaque prestataire est vérifié et noté par les clients.</div>
-      </div>
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q2">Comment fonctionne Kife?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a2">Ouvrez @Kife_Sn_bot sur Telegram, décrivez votre besoin, donnez votre adresse à Dakar, Kife trouve automatiquement le meilleur prestataire disponible près de vous et vous met en contact en quelques minutes.</div>
-      </div>
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q3">Comment devenir prestataire vérifié?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a3">Inscrivez-vous sur kifesn.com ou directement sur @Kife_Sn_bot, puis écrivez-nous sur WhatsApp (+221 77 991 15 06). Nous confirmons votre compte sous 24h.</div>
-      </div>
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q4">Est-ce disponible en dehors de Dakar?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a4">Pour l'instant, Kife opère à Dakar. Nous prévoyons d'étendre le service à d'autres villes du Sénégal et à toute l'Afrique de l'Ouest très prochainement.</div>
-      </div>
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q5">Comment sont vérifiés les prestataires?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a5">Nous contactons et approuvons chaque prestataire manuellement avant d'activer son compte. Les prestataires sont également notés par les clients après chaque service.</div>
-      </div>
-
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-question">
-          <span data-i18n="faq-q6">Que faire si le prestataire ne se présente pas?</span>
-          <span class="faq-icon">+</span>
-        </div>
-        <div class="faq-answer" data-i18n="faq-a6">Contactez-nous immédiatement sur WhatsApp au +221 77 991 15 06 ou par email à vitfeservice@gmail.com. Nous traiterons votre réclamation et le prestataire concerné sera sanctionné.</div>
-      </div>
-
+    <div class="cat">
+      <div class="ph"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#7A6A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13a4 4 0 0 1 1-7.9A5 5 0 0 1 17 5a4 4 0 0 1 1 8z"/><path d="M6 13v7h12v-7M6 17h12"/></svg><img src="photos/traiteur.jpg" alt="" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+      <h3 data-i18n="c9-t">Traiteur et cuisinier</h3>
+      <p data-i18n="c9-d">Repas et événements.</p>
     </div>
-  </section>
+  </div>
+  <p class="more" data-i18n="svc-more">Et aussi : livraison et plus encore.</p>
+</section>
 
-  <!-- CONTACT -->
-  <div class="divider"></div>
-  <section style="padding: 80px 24px; max-width: 900px; margin: 0 auto; text-align: center;">
-    <div class="section-label" style="text-align:center;" data-i18n="contact-label">Contact</div>
-    <div class="section-title" style="text-align:center;" data-i18n="contact-title">On est là<br/>pour vous.</div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 40px;">
-      
-      <a href="mailto:vitfeservice@gmail.com" style="text-decoration:none;">
-        <div style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:16px; padding:32px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='#FF5C00'" onmouseout="this.style.borderColor='#2a2a2a'">
-          <div style="font-size:32px; margin-bottom:12px;">📧</div>
-          <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; margin-bottom:6px; color:white;">Email</div>
-          <div style="font-size:14px; color:#888;">vitfeservice@gmail.com</div>
-        </div>
-      </a>
+<section class="sec center" style="padding-top:56px">
+  <p class="eyebrow" data-i18n="cty-e">Disponible dans</p>
+  <h2 data-i18n="cty-t">Toute l'Afrique de l'Ouest.</h2>
+  <div class="pills"><span class="pill" data-i18n="k1">Sénégal</span><span class="pill" data-i18n="k2">Côte d'Ivoire</span><span class="pill" data-i18n="k3">Guinée</span><span class="pill" data-i18n="k4">Mali</span><span class="pill" data-i18n="k5">Gambie</span><span class="pill" data-i18n="k6">Burkina Faso</span><span class="pill" data-i18n="k7">Ghana</span><span class="pill" data-i18n="k8">Nigeria</span></div>
+</section>
 
-      <a href="https://wa.me/221779911506" style="text-decoration:none;">
-        <div style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:16px; padding:32px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='#25D366'" onmouseout="this.style.borderColor='#2a2a2a'">
-          <div style="font-size:32px; margin-bottom:12px;">💬</div>
-          <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; margin-bottom:6px; color:white;">WhatsApp</div>
-          <div style="font-size:14px; color:#888;">+221 77 991 15 06</div>
-        </div>
-      </a>
-
-      <a href="https://t.me/Kife_Sn_bot" style="text-decoration:none;">
-        <div style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:16px; padding:32px 24px; transition: border-color 0.2s;" onmouseover="this.style.borderColor='#FF5C00'" onmouseout="this.style.borderColor='#2a2a2a'">
-          <div style="font-size:32px; margin-bottom:12px;">🤖</div>
-          <div style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; margin-bottom:6px; color:white;">Telegram Bot</div>
-          <div style="font-size:14px; color:#888;">@Kife_Sn_bot</div>
-        </div>
-      </a>
-
+<section class="pro" id="prestataires"><div class="in">
+  <div class="t">
+    <h2 data-i18n="pro-t">Vous êtes prestataire&nbsp;? Recevez des clients.</h2>
+    <p data-i18n="pro-d1">C'est gratuit. Les demandes arrivent sur Telegram, vous acceptez celles qui vous conviennent.</p>
+    <p style="font-size:16px" data-i18n="pro-d2">Nous vous contactons sur WhatsApp sous 24h pour activer votre compte.</p>
+  </div>
+  <div class="form" id="signup-form">
+    <div class="two">
+      <div><label for="firstName" data-i18n="l-fn">Prénom</label><input id="firstName" type="text" autocomplete="given-name" placeholder="Ibrahima"></div>
+      <div><label for="lastName" data-i18n="l-ln">Nom</label><input id="lastName" type="text" autocomplete="family-name" placeholder="Diallo"></div>
     </div>
-  </section>
+    <div><label for="phone" data-i18n="l-ph">Numéro WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="+221 77 000 00 00"></div>
+    <div><label for="category" data-i18n="l-job">Votre métier</label><select id="category"><option value="" disabled selected data-i18n="o-choose">Choisir un métier</option><option value="🔧 Mécanicien" data-i18n="o1">Mécanicien</option><option value="❄️ Technicien Frigo/Clim" data-i18n="o2">Frigo et climatisation</option><option value="⚡ Électricien" data-i18n="o3">Électricien</option><option value="🚿 Plombier" data-i18n="o4">Plombier</option><option value="🪡 Couturier/Tailleur" data-i18n="o5">Couturier / Tailleur</option><option value="📱 Réparateur Téléphone" data-i18n="o6">Réparateur téléphone</option><option value="🏠 Menuisier" data-i18n="o7">Menuisier</option><option value="🎨 Peintre" data-i18n="o8">Peintre</option><option value="🍽️ Traiteur/Cuisinier" data-i18n="o9">Traiteur / Cuisinier</option><option value="🛵 Livraison" data-i18n="o10">Livraison</option><option value="➕ Autre" data-i18n="o11">Autre</option></select></div>
+    <div class="two">
+      <div><label for="city" data-i18n="l-city">Ville</label><input id="city" type="text" placeholder="Dakar"></div>
+      <div><label for="country" data-i18n="l-country">Pays</label><select id="country"><option value="Sénégal">Sénégal</option><option value="Côte d'Ivoire">Côte d'Ivoire</option><option value="Guinée">Guinée</option><option value="Mali">Mali</option><option value="Gambie">Gambie</option><option value="Burkina Faso">Burkina Faso</option><option value="Ghana">Ghana</option><option value="Nigeria">Nigeria</option><option value="Autre">Autre</option></select></div>
+    </div>
+    <p class="err" id="form-error" role="alert"></p>
+    <button type="button" class="submit btn-submit" onclick="handleSubmit()" data-i18n="btn-sub">M'inscrire gratuitement</button>
+    <p class="fnote" data-i18n="f-note">Gratuit pour toujours.</p>
+  </div>
+  <div id="success">
+    <h3 data-i18n="sm-t">Bienvenue sur Kife&nbsp;!</h3>
+    <p data-i18n="sm-r">Votre inscription est enregistrée.</p>
+    <p><strong data-i18n="sm-n">Prochaines étapes</strong></p>
+    <p>1. <span data-i18n="sm-1">Ouvrez Telegram et cherchez <strong>@Kife_Sn_bot</strong>.</span></p>
+    <p>2. <span data-i18n="sm-2">Tapez /start, choisissez l'espace prestataire et entrez votre numéro.</span></p>
+    <p>3. <span data-i18n="sm-3">Écrivez-nous au <strong>+221 77 991 15 06</strong> sur WhatsApp pour activer votre compte.</span></p>
+    <a class="btn" href="https://t.me/Kife_Sn_bot" style="margin-top:12px" data-i18n="sm-b">Ouvrir @Kife_Sn_bot</a>
+  </div>
+</div></section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-logo">Ki<span>fe</span></div>
-    <div class="footer-sub" data-i18n="footer-sub">Le service qu'il vous faut, maintenant. · Afrique de l'Ouest · 2026</div>
-    <div style="margin-top:12px; font-size:12px; color:#333;">vitfeservice@gmail.com · +221 77 991 15 06</div>
-    <div style="margin-top:8px; font-size:11px; color:#2a2a2a;" data-i18n="footer-disclaimer">Kife est une plateforme de mise en relation uniquement. Kife n'est pas responsable de la qualité des services fournis par les prestataires.</div>
-  </footer>
+<section class="sec">
+  <div class="about">
+    <div class="pic"><img src="https://github.com/ibadiallo/vitfe/blob/main/Image.jpg?raw=true" alt="Ibrahima Diallo" onload="this.previousElementSibling.style.display='none'" onerror="this.remove()"></div>
+    <div class="tx">
+      <p class="eyebrow" data-i18n="ab-e">Qui est derrière Kife</p>
+      <h2 data-i18n="ab-n">Ibrahima « Iba » Diallo</h2>
+      <p data-i18n="ab-1">Je suis né et j'ai grandi au Sénégal. Je connais le problème : trouver un plombier fiable ou un électricien de confiance prend des heures, et passe toujours par le bouche-à-oreille.</p>
+      <p data-i18n="ab-2">J'ai créé Kife pour que ça prenne un message.</p>
+    </div>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = 'https://krpnoebwduvdwdlhozzr.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtycG5vZWJ3ZHV2ZHdkbGhvenpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1OTUzMzAsImV4cCI6MjA5ODE3MTMzMH0.3S27OpqDH61nGPciDFB8ab4Io8atO_2Rkm_G4vQWx7k';
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<section class="sand" id="faq"><div class="faq">
+  <h2 style="margin-bottom:32px" data-i18n="faq-t">Questions fréquentes</h2>
+  <details><summary><span data-i18n="q1">C'est vraiment gratuit&nbsp;?</span><span class="plus" aria-hidden="true">+</span></summary><p data-i18n="a1">Oui. Kife est gratuit pour les clients et pour les prestataires. Vous payez le prestataire directement, pour son travail.</p></details>
+    <details><summary><span data-i18n="q2">Comment fonctionne Kife&nbsp;?</span><span class="plus" aria-hidden="true">+</span></summary><p data-i18n="a2">Vous écrivez votre besoin au bot Telegram. Les prestataires approuvés de la catégorie reçoivent la demande, et le premier qui accepte vous est confirmé.</p></details>
+    <details><summary><span data-i18n="q3">Comment devenir prestataire&nbsp;?</span><span class="plus" aria-hidden="true">+</span></summary><p data-i18n="a3">Inscrivez-vous sur ce site ou directement sur @Kife_Sn_bot, puis écrivez-nous sur WhatsApp (+221 77 991 15 06). Nous confirmons votre compte sous 24h.</p></details>
+    <details><summary><span data-i18n="q4">Comment sont choisis les prestataires&nbsp;?</span><span class="plus" aria-hidden="true">+</span></summary><p data-i18n="a4">Nous contactons et approuvons chaque prestataire avant d'activer son compte. Les clients les notent après chaque service.</p></details>
+    <details><summary><span data-i18n="q5">Est-ce disponible en dehors de Dakar&nbsp;?</span><span class="plus" aria-hidden="true">+</span></summary><p data-i18n="a5">Kife démarre à Dakar. D'autres villes suivront.</p></details>
+</div></section>
 
-    async function handleSubmit() {
-      const firstName = document.getElementById('firstName').value.trim();
-      const lastName = document.getElementById('lastName').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const category = document.getElementById('category').value;
-      const city = document.getElementById('city').value.trim();
-      const country = document.getElementById('country').value;
+<section class="sec" style="padding-bottom:48px">
+  <h2 style="margin-bottom:32px" data-i18n="ct-t">On est là pour vous</h2>
+  <div class="contact">
+    <div><small>Email</small><a href="mailto:vitfeservice@gmail.com">vitfeservice@gmail.com</a></div>
+    <div><small>WhatsApp</small><a href="https://wa.me/221779911506">+221 77 991 15 06</a></div>
+    <div><small>Telegram</small><a href="https://t.me/Kife_Sn_bot">@Kife_Sn_bot</a></div>
+  </div>
+</section>
+</main>
 
-      if (!firstName || !phone || !category || !city) {
-        alert('Veuillez remplir tous les champs obligatoires.');
-        return;
-      }
+<footer><div class="wrap">
+  <span><b>Kife</b> &nbsp;<span data-i18n="ft-1">Le service qu'il vous faut, maintenant.</span></span>
+  <span data-i18n="ft-2">Dakar, Sénégal · 2026</span>
+</div></footer>
+<div class="stripe"></div>
 
-      const btn = document.querySelector('.btn-submit');
-      btn.textContent = 'Inscription en cours...';
-      btn.disabled = true;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var T = {"nav-how": {"fr": "Comment ça marche", "en": "How it works"}, "nav-svc": {"fr": "Services", "en": "Services"}, "nav-faq": {"fr": "FAQ", "en": "FAQ"}, "nav-cta": {"fr": "Ouvrir sur Telegram", "en": "Open Telegram"}, "hero-tag": {"fr": "Lancement à Dakar", "en": "Launching in Dakar"}, "hero-h1": {"fr": "Besoin d'un réparateur à Dakar&nbsp;? <span class=\"hl\">Écrivez&#8209;nous.</span>", "en": "Need a repairer in Dakar? <span class=\"hl\">Message us.</span>"}, "hero-sub": {"fr": "Mécanicien, plombier, électricien, frigoriste, couturier. Décrivez le problème sur Telegram et un prestataire approuvé vous répond. Gratuit pour vous.", "en": "Mechanic, plumber, electrician, fridge technician, tailor. Describe the problem on Telegram and an approved provider answers. Free for you."}, "hero-b1": {"fr": "Écrire sur Telegram", "en": "Message us on Telegram"}, "hero-b2": {"fr": "Je suis prestataire", "en": "I'm a provider"}, "hero-note": {"fr": "Pas d'application à installer. Vous payez directement le prestataire.", "en": "No app to install. You pay the provider directly."}, "chat-label": {"fr": "Exemple de conversation", "en": "Example conversation"}, "chat-online": {"fr": "En ligne", "en": "Online"}, "chat-1": {"fr": "Mon frigo s'est gâté ce matin 😩", "en": "My fridge broke this morning 😩"}, "chat-2": {"fr": "🔍 Compris ! Je cherche un technicien frigo près de vous. Quel est votre quartier ?", "en": "🔍 Got it! Looking for a fridge technician near you. Which area are you in?"}, "chat-3": {"fr": "Plateau", "en": "Plateau"}, "chat-4": {"fr": "✅ Trouvé ! 3 techniciens disponibles. Iba Diallo arrive dans ~20 min. Confirmer ?", "en": "✅ Found! 3 technicians available. Iba Diallo arrives in ~20 min. Confirm?"}, "chat-cat": {"fr": "Frigo / Clim", "en": "Fridge / AC"}, "chat-badge": {"fr": "Approuvé", "en": "Approved"}, "chat-5": {"fr": "Oui, confirmer ✅", "en": "Yes, confirm ✅"}, "how-t": {"fr": "Comment ça marche", "en": "How it works"}, "how-s": {"fr": "Trois étapes. Tout se passe dans la conversation.", "en": "Three steps. It all happens in the chat."}, "s1-t": {"fr": "Vous écrivez", "en": "You write"}, "s1-d": {"fr": "Dites ce qui ne va pas et où vous êtes. En français ou en anglais.", "en": "Say what's wrong and where you are. In French or English."}, "s2-t": {"fr": "Un prestataire accepte", "en": "A provider accepts"}, "s2-d": {"fr": "Les prestataires approuvés de la bonne catégorie reçoivent votre demande. Le premier qui accepte vous est confirmé.", "en": "Approved providers in the right category receive your request. The first to accept is confirmed for you."}, "s3-t": {"fr": "Il vient chez vous", "en": "They come to you"}, "s3-d": {"fr": "Vous convenez du prix avec lui. Après le service, vous le notez. Kife ne prend aucune commission.", "en": "You agree the price with them. After the service, you rate them. Kife takes no commission."}, "svc-t": {"fr": "Ce que vous pouvez demander", "en": "What you can ask for"}, "svc-s": {"fr": "Des gens de métier, près de chez vous.", "en": "Skilled people, near you."}, "c1-t": {"fr": "Mécanicien", "en": "Mechanic"}, "c1-d": {"fr": "Pannes et entretien de votre véhicule.", "en": "Breakdowns and servicing for your vehicle."}, "c2-t": {"fr": "Frigo et climatisation", "en": "Fridge and air conditioning"}, "c2-d": {"fr": "Réparation et entretien.", "en": "Repair and servicing."}, "c3-t": {"fr": "Électricien", "en": "Electrician"}, "c3-d": {"fr": "Installation et dépannage.", "en": "Installation and repairs."}, "c4-t": {"fr": "Plombier", "en": "Plumber"}, "c4-d": {"fr": "Fuites, robinets, canalisations.", "en": "Leaks, taps, pipes."}, "c5-t": {"fr": "Couturier", "en": "Tailor"}, "c5-d": {"fr": "Retouches et vêtements sur mesure.", "en": "Alterations and made-to-measure clothes."}, "c6-t": {"fr": "Réparateur téléphone", "en": "Phone repair"}, "c6-d": {"fr": "Écrans, batteries et pannes.", "en": "Screens, batteries and faults."}, "c7-t": {"fr": "Menuisier", "en": "Carpenter"}, "c7-d": {"fr": "Portes, meubles, charpente et réparations.", "en": "Doors, furniture, framing and repairs."}, "c8-t": {"fr": "Peintre", "en": "Painter"}, "c8-d": {"fr": "Peinture intérieure et extérieure.", "en": "Interior and exterior painting."}, "c9-t": {"fr": "Traiteur et cuisinier", "en": "Caterer and cook"}, "c9-d": {"fr": "Repas et événements.", "en": "Meals and events."}, "svc-more": {"fr": "Et aussi : livraison et plus encore.", "en": "Also: delivery and more."}, "cty-e": {"fr": "Disponible dans", "en": "Available in"}, "cty-t": {"fr": "Toute l'Afrique de l'Ouest.", "en": "All of West Africa."}, "k1": {"fr": "Sénégal", "en": "Senegal"}, "k2": {"fr": "Côte d'Ivoire", "en": "Côte d'Ivoire"}, "k3": {"fr": "Guinée", "en": "Guinea"}, "k4": {"fr": "Mali", "en": "Mali"}, "k5": {"fr": "Gambie", "en": "Gambia"}, "k6": {"fr": "Burkina Faso", "en": "Burkina Faso"}, "k7": {"fr": "Ghana", "en": "Ghana"}, "k8": {"fr": "Nigeria", "en": "Nigeria"}, "pro-t": {"fr": "Vous êtes prestataire&nbsp;? Recevez des clients.", "en": "Are you a provider? Get customers."}, "pro-d1": {"fr": "C'est gratuit. Les demandes arrivent sur Telegram, vous acceptez celles qui vous conviennent.", "en": "It's free. Requests arrive on Telegram and you accept the ones that suit you."}, "pro-d2": {"fr": "Nous vous contactons sur WhatsApp sous 24h pour activer votre compte.", "en": "We contact you on WhatsApp within 24h to activate your account."}, "l-fn": {"fr": "Prénom", "en": "First name"}, "l-ln": {"fr": "Nom", "en": "Last name"}, "l-ph": {"fr": "Numéro WhatsApp", "en": "WhatsApp number"}, "l-job": {"fr": "Votre métier", "en": "Your trade"}, "o-choose": {"fr": "Choisir un métier", "en": "Choose a trade"}, "l-city": {"fr": "Ville", "en": "City"}, "l-country": {"fr": "Pays", "en": "Country"}, "btn-sub": {"fr": "M'inscrire gratuitement", "en": "Sign up for free"}, "f-note": {"fr": "Gratuit pour toujours.", "en": "Free forever."}, "o1": {"fr": "Mécanicien", "en": "Mechanic"}, "o2": {"fr": "Frigo et climatisation", "en": "Fridge and AC"}, "o3": {"fr": "Électricien", "en": "Electrician"}, "o4": {"fr": "Plombier", "en": "Plumber"}, "o5": {"fr": "Couturier / Tailleur", "en": "Tailor"}, "o6": {"fr": "Réparateur téléphone", "en": "Phone repair"}, "o7": {"fr": "Menuisier", "en": "Carpenter"}, "o8": {"fr": "Peintre", "en": "Painter"}, "o9": {"fr": "Traiteur / Cuisinier", "en": "Caterer / Cook"}, "o10": {"fr": "Livraison", "en": "Delivery"}, "o11": {"fr": "Autre", "en": "Other"}, "sm-t": {"fr": "Bienvenue sur Kife&nbsp;!", "en": "Welcome to Kife!"}, "sm-r": {"fr": "Votre inscription est enregistrée.", "en": "Your registration is saved."}, "sm-n": {"fr": "Prochaines étapes", "en": "Next steps"}, "sm-1": {"fr": "Ouvrez Telegram et cherchez <strong>@Kife_Sn_bot</strong>.", "en": "Open Telegram and search for <strong>@Kife_Sn_bot</strong>."}, "sm-2": {"fr": "Tapez /start, choisissez l'espace prestataire et entrez votre numéro.", "en": "Type /start, choose the provider space and enter your number."}, "sm-3": {"fr": "Écrivez-nous au <strong>+221 77 991 15 06</strong> sur WhatsApp pour activer votre compte.", "en": "Message us at <strong>+221 77 991 15 06</strong> on WhatsApp to activate your account."}, "sm-b": {"fr": "Ouvrir @Kife_Sn_bot", "en": "Open @Kife_Sn_bot"}, "ab-e": {"fr": "Qui est derrière Kife", "en": "Who is behind Kife"}, "ab-n": {"fr": "Ibrahima « Iba » Diallo", "en": "Ibrahima “Iba” Diallo"}, "ab-1": {"fr": "Je suis né et j'ai grandi au Sénégal. Je connais le problème : trouver un plombier fiable ou un électricien de confiance prend des heures, et passe toujours par le bouche-à-oreille.", "en": "I was born and raised in Senegal. I know the problem: finding a reliable plumber or a trusted electrician takes hours, and it always goes through word of mouth."}, "ab-2": {"fr": "J'ai créé Kife pour que ça prenne un message.", "en": "I built Kife so that it takes one message."}, "faq-t": {"fr": "Questions fréquentes", "en": "Frequently asked questions"}, "q1": {"fr": "C'est vraiment gratuit&nbsp;?", "en": "Is it really free?"}, "a1": {"fr": "Oui. Kife est gratuit pour les clients et pour les prestataires. Vous payez le prestataire directement, pour son travail.", "en": "Yes. Kife is free for customers and for providers. You pay the provider directly for their work."}, "q2": {"fr": "Comment fonctionne Kife&nbsp;?", "en": "How does Kife work?"}, "a2": {"fr": "Vous écrivez votre besoin au bot Telegram. Les prestataires approuvés de la catégorie reçoivent la demande, et le premier qui accepte vous est confirmé.", "en": "You write what you need to the Telegram bot. Approved providers in that category receive the request, and the first to accept is confirmed for you."}, "q3": {"fr": "Comment devenir prestataire&nbsp;?", "en": "How do I become a provider?"}, "a3": {"fr": "Inscrivez-vous sur ce site ou directement sur @Kife_Sn_bot, puis écrivez-nous sur WhatsApp (+221 77 991 15 06). Nous confirmons votre compte sous 24h.", "en": "Sign up on this site or directly on @Kife_Sn_bot, then message us on WhatsApp (+221 77 991 15 06). We confirm your account within 24h."}, "q4": {"fr": "Comment sont choisis les prestataires&nbsp;?", "en": "How are providers chosen?"}, "a4": {"fr": "Nous contactons et approuvons chaque prestataire avant d'activer son compte. Les clients les notent après chaque service.", "en": "We contact and approve every provider before activating their account. Customers rate them after each service."}, "q5": {"fr": "Est-ce disponible en dehors de Dakar&nbsp;?", "en": "Is it available outside Dakar?"}, "a5": {"fr": "Kife démarre à Dakar. D'autres villes suivront.", "en": "Kife is starting in Dakar. More cities will follow."}, "ct-t": {"fr": "On est là pour vous", "en": "We're here for you"}, "ft-1": {"fr": "Le service qu'il vous faut, maintenant.", "en": "The service you need, right now."}, "ft-2": {"fr": "Dakar, Sénégal · 2026", "en": "Dakar, Senegal · 2026"}, "err-req": {"fr": "Veuillez remplir tous les champs obligatoires.", "en": "Please fill in all required fields."}, "err-dup": {"fr": "Ce numéro est déjà inscrit sur Kife.", "en": "This number is already registered on Kife."}, "err-gen": {"fr": "Erreur lors de l'inscription. Réessayez.", "en": "Sign-up error. Please try again."}, "err-net": {"fr": "Erreur de connexion. Réessayez.", "en": "Connection error. Please try again."}, "btn-wait": {"fr": "Inscription en cours...", "en": "Signing up..."}};
+var currentLang = 'fr';
+function tr(k) { return T[k][currentLang]; }
+function toggleLang() {
+  currentLang = currentLang === 'fr' ? 'en' : 'fr';
+  document.documentElement.lang = currentLang;
+  document.getElementById('lang-btn').textContent = currentLang === 'fr' ? 'FR | EN' : 'EN | FR';
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    var k = el.getAttribute('data-i18n');
+    if (T[k]) el.innerHTML = T[k][currentLang];
+  });
+}
 
-      try {
-        const { data, error } = await db
-          .from('providers')
-          .insert([{
-            first_name: firstName,
-            last_name: lastName,
-            phone: phone,
-            category: category,
-            city: city,
-            country: country,
-            is_available: true,
-            is_verified: false,
-            password: Math.random().toString(36).slice(-8)
-          }]);
+var SUPABASE_URL = "https://krpnoebwduvdwdlhozzr.supabase.co";
+var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtycG5vZWJ3ZHV2ZHdkbGhvenpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI1OTUzMzAsImV4cCI6MjA5ODE3MTMzMH0.3S27OpqDH61nGPciDFB8ab4Io8atO_2Rkm_G4vQWx7k";
+var db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        if (error) {
-          if (error.code === '23505') {
-            alert('Ce numero est deja inscrit sur Kife!');
-          } else {
-            console.error(error);
-            alert('Erreur lors de l inscription. Reessayez.');
-          }
-          btn.textContent = "M'inscrire gratuitement →";
-          btn.disabled = false;
-          return;
-        }
+async function handleSubmit() {
+  var err = document.getElementById('form-error');
+  err.textContent = '';
+  var firstName = document.getElementById('firstName').value.trim();
+  var lastName = document.getElementById('lastName').value.trim();
+  var phone = document.getElementById('phone').value.trim();
+  var category = document.getElementById('category').value;
+  var city = document.getElementById('city').value.trim();
+  var country = document.getElementById('country').value;
+  if (!firstName || !phone || !category || !city) { err.textContent = tr('err-req'); return; }
 
-        document.getElementById('signup-form').style.display = 'none';
-        document.getElementById('success-msg').style.display = 'block';
+  var btn = document.querySelector('.btn-submit');
+  btn.textContent = tr('btn-wait');
+  btn.disabled = true;
+  function reset() { btn.textContent = tr('btn-sub'); btn.disabled = false; }
 
-      } catch (err) {
-        console.error(err);
-        alert('Erreur de connexion. Reessayez.');
-        btn.textContent = "M'inscrire gratuitement →";
-        btn.disabled = false;
-      }
+  try {
+    var res = await db.from('providers').insert([{
+      first_name: firstName, last_name: lastName, phone: phone,
+      category: category, city: city, country: country,
+      is_available: true, is_verified: false,
+      password: Math.random().toString(36).slice(-8)
+    }]);
+    if (res.error) {
+      console.error(res.error);
+      err.textContent = res.error.code === '23505' ? tr('err-dup') : tr('err-gen');
+      reset();
+      return;
     }
-  </script>
-
-  <script>
-    function toggleFaq(el) {
-      const isOpen = el.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) el.classList.add('open');
-    }
-  </script>
-
-  <script>
-    let currentLang = 'fr';
-
-    const i18n = {
-      fr: {
-        "nav-join": "Rejoindre Kife",
-        "provider-verified": "Vérifié",
-        "hero-badge": "Disponible partout en Afrique de l'Ouest",
-        "hero-h1": "Besoin d'aide ?<br/><em>Un message suffit.</em>",
-        "hero-sub": "Envoyez votre problème sur Telegram. Kife vous met en contact avec le bon prestataire près de chez vous : mécanicien, électricien, plombier, couturier et bien plus.",
-        "hero-btn-tg": "Essayer sur Telegram",
-        "hero-btn-provider": "Je suis prestataire →",
-        "hero-note": "100% gratuit · Fonctionne sur Telegram",
-        "stat-1-label": "personnes en Afrique de l'Ouest",
-        "stat-2-label": "pour trouver n'importe quel service",
-        "stat-3-label": "pour les utilisateurs",
-        "demo-label": "Comment ça marche",
-        "demo-title": "Envoyez,<br/>on s'occupe du reste.",
-        "demo-msg-1": "Mon frigo s'est gaté ce matin 😩",
-        "demo-msg-2": "🔍 Compris ! Je cherche un technicien frigo près de vous. Quelle est votre ville ?",
-        "demo-msg-3": "Dakar, Plateau",
-        "demo-msg-4": "✅ Trouvé ! 3 techniciens disponibles. Iba Diallo arrive dans ~20 min. Confirmer ?",
-        "demo-msg-5": "Oui, confirmer ✅",
-        "steps-label": "Le processus",
-        "steps-title": "Simple.<br/>Rapide. Fiable.",
-        "step-1-title": "Décrivez votre besoin",
-        "step-1-desc": "En français, en wolof, en anglais, peu importe. Kife comprend tout.",
-        "step-2-title": "Kife trouve le bon prestataire",
-        "step-2-desc": "Kife identifie le bon service et contacte les prestataires vérifiés près de chez vous.",
-        "step-3-title": "Confirmez & c'est réglé",
-        "step-3-desc": "Le prestataire se déplace chez vous. Vous payez directement. Kife ne prend aucune commission.",
-        "cat-label": "Catégories",
-        "cat-title": "Tout service,<br/>un seul numéro.",
-        "countries-label": "Disponible dans",
-        "countries-title": "Toute l'Afrique<br/>de l'Ouest.",
-        "signup-label": "Prestataires",
-        "signup-title": "Recevez des clients.<br/>Gratuitement.",
-        "label-firstname": "Prénom",
-        "label-lastname": "Nom",
-        "label-phone": "Numéro WhatsApp",
-        "label-job": "Votre métier",
-        "label-city": "Ville",
-        "label-country": "Pays",
-        "btn-submit": "M'inscrire gratuitement →",
-        "form-note": "Gratuit pour toujours.",
-        "about-label": "L'équipe",
-        "about-title": "Qui est derrière<br/>Kife?",
-        "about-role": "👤 Fondateur & CEO",
-        "about-bio": "Je m'appelle Ibrahima, plus connu sous <strong>Iba Diallo</strong>. Je suis né et j'ai grandi au Sénégal. Comme tout le monde ici, j'ai vécu la galère de chercher un bon mécanicien, un plombier fiable ou un électricien de confiance. Des heures perdues à demander à des amis, à des cousins, à des voisins.<br/><br/>J'ai créé <strong>Kife</strong> pour que ça change. Un message sur Telegram et vous trouvez le bon prestataire en quelques minutes, partout en Afrique de l'Ouest.<br/><br/><strong>Kife, c'est pour nous. 🇸🇳</strong>",
-        "faq-label": "FAQ",
-        "faq-title": "Questions<br/>fréquentes.",
-        "faq-q1": "C'est vraiment gratuit?",
-        "faq-a1": "Oui, Kife est 100% gratuit pour les utilisateurs. Les prestataires peuvent également s'inscrire gratuitement. Chaque prestataire est vérifié et noté par les clients.",
-        "faq-q2": "Comment fonctionne Kife?",
-        "faq-a2": "Ouvrez @Kife_Sn_bot sur Telegram, décrivez votre besoin, donnez votre adresse à Dakar, Kife trouve automatiquement le meilleur prestataire disponible près de vous et vous met en contact en quelques minutes.",
-        "faq-q3": "Comment devenir prestataire vérifié?",
-        "faq-a3": "Inscrivez-vous sur kifesn.com ou directement sur @Kife_Sn_bot, puis écrivez-nous sur WhatsApp (+221 77 991 15 06). Nous confirmons votre compte sous 24h.",
-        "faq-q4": "Est-ce disponible en dehors de Dakar?",
-        "faq-a4": "Pour l'instant, Kife opère à Dakar. Nous prévoyons d'étendre le service à d'autres villes du Sénégal et à toute l'Afrique de l'Ouest très prochainement.",
-        "faq-q5": "Comment sont vérifiés les prestataires?",
-        "faq-a5": "Nous contactons et approuvons chaque prestataire manuellement avant d'activer son compte. Les prestataires sont également notés par les clients après chaque service.",
-        "faq-q6": "Que faire si le prestataire ne se présente pas?",
-        "faq-a6": "Contactez-nous immédiatement sur WhatsApp au +221 77 991 15 06 ou par email à vitfeservice@gmail.com. Nous traiterons votre réclamation et le prestataire concerné sera sanctionné.",
-        "contact-label": "Contact",
-        "contact-title": "On est là<br/>pour vous.",
-        "footer-sub": "Le service qu'il vous faut, maintenant. · Afrique de l'Ouest · 2026",
-        "footer-disclaimer": "Kife est une plateforme de mise en relation uniquement. Kife n'est pas responsable de la qualité des services fournis par les prestataires.",
-        "cat-mechanic": "Mécanicien",
-        "cat-fridge": "Frigo / Clim",
-        "cat-electric": "Électricien",
-        "cat-plumber": "Plombier",
-        "cat-tailor": "Couturier",
-        "cat-phone": "Réparateur Tél.",
-        "cat-housing": "Logement",
-        "cat-shoes": "Chaussures",
-        "cat-catering": "Traiteur",
-        "cat-painter": "Peintre",
-        "cat-carpenter": "Menuisier",
-        "cat-delivery": "Livraison",
-        "cat-more": "Et plus...",
-      },
-      en: {
-        "nav-join": "Join Kife",
-        "provider-verified": "Verified",
-        "hero-badge": "Available across West Africa",
-        "hero-h1": "Need help?<br/><em>One message is all it takes.</em>",
-        "hero-sub": "Send your request on Telegram. Kife connects you with the right service provider near you: mechanic, electrician, plumber, tailor and more.",
-        "hero-btn-tg": "Try on Telegram",
-        "hero-btn-provider": "I am a provider →",
-        "hero-note": "100% free · Works on Telegram",
-        "stat-1-label": "people in West Africa",
-        "stat-2-label": "to find any service",
-        "stat-3-label": "for users",
-        "demo-label": "How it works",
-        "demo-title": "Send a message,<br/>we handle the rest.",
-        "demo-msg-1": "My fridge broke down this morning 😩",
-        "demo-msg-2": "🔍 Got it! Looking for a fridge technician near you. What is your city?",
-        "demo-msg-3": "Dakar, Plateau",
-        "demo-msg-4": "✅ Found! 3 technicians available. Iba Diallo arrives in ~20 min. Confirm?",
-        "demo-msg-5": "Yes, confirm ✅",
-        "steps-label": "The process",
-        "steps-title": "Simple.<br/>Fast. Reliable.",
-        "step-1-title": "Describe your need",
-        "step-1-desc": "In French, Wolof, English, whatever you prefer. Kife understands everything.",
-        "step-2-title": "Kife finds the right provider",
-        "step-2-desc": "Kife identifies the right service and contacts verified providers near you.",
-        "step-3-title": "Confirm and it is done",
-        "step-3-desc": "The provider comes to you. You pay directly. Kife takes no commission.",
-        "cat-label": "Categories",
-        "cat-title": "Any service,<br/>one number.",
-        "countries-label": "Available in",
-        "countries-title": "All of<br/>West Africa.",
-        "signup-label": "Providers",
-        "signup-title": "Get clients.<br/>For free.",
-        "label-firstname": "First name",
-        "label-lastname": "Last name",
-        "label-phone": "WhatsApp number",
-        "label-job": "Your profession",
-        "label-city": "City",
-        "label-country": "Country",
-        "btn-submit": "Sign up for free →",
-        "form-note": "Free forever.",
-        "about-label": "The team",
-        "about-title": "Who is behind<br/>Kife?",
-        "about-role": "👤 Founder & CEO",
-        "about-bio": "My name is Ibrahima, better known as <strong>Iba Diallo</strong>. I was born and raised in Senegal. Like everyone here, I know the struggle of finding a good mechanic, a reliable plumber, or a trustworthy electrician. Hours wasted asking friends, cousins, neighbours.<br/><br/>I built <strong>Kife</strong> to change that. One message on Telegram and you find the right provider in minutes, anywhere in West Africa.<br/><br/><strong>Kife is for us. 🇸🇳</strong>",
-        "faq-label": "FAQ",
-        "faq-title": "Frequently asked<br/>questions.",
-        "faq-q1": "Is it really free?",
-        "faq-a1": "Yes, Kife is 100% free for users. Providers can also sign up for free. Every provider is verified and rated by customers.",
-        "faq-q2": "How does Kife work?",
-        "faq-a2": "Open @Kife_Sn_bot on Telegram, describe your need, give your address in Dakar, Kife automatically finds the best available provider near you and connects you within minutes.",
-        "faq-q3": "How do I become a verified provider?",
-        "faq-a3": "Sign up at kifesn.com or directly on @Kife_Sn_bot, then message us on WhatsApp (+221 77 991 15 06). We confirm your account within 24h.",
-        "faq-q4": "Is it available outside Dakar?",
-        "faq-a4": "For now, Kife operates in Dakar. We plan to expand to other cities in Senegal and across West Africa very soon.",
-        "faq-q5": "How are providers verified?",
-        "faq-a5": "We contact and manually approve every provider before activating their account. Providers are also rated by clients after each service.",
-        "faq-q6": "What if the provider does not show up?",
-        "faq-a6": "Contact us immediately on WhatsApp at +221 77 991 15 06 or by email at vitfeservice@gmail.com. We will handle your complaint and the provider will be sanctioned.",
-        "contact-label": "Contact",
-        "contact-title": "We are here<br/>for you.",
-        "footer-sub": "The service you need, now. · West Africa · 2026",
-        "footer-disclaimer": "Kife is a connection platform only. Kife is not responsible for the quality of services provided by providers.",
-        "cat-mechanic": "Mechanic",
-        "cat-fridge": "Fridge / AC",
-        "cat-electric": "Electrician",
-        "cat-plumber": "Plumber",
-        "cat-tailor": "Tailor",
-        "cat-phone": "Phone Repair",
-        "cat-housing": "Housing",
-        "cat-shoes": "Shoes",
-        "cat-catering": "Catering",
-        "cat-painter": "Painter",
-        "cat-carpenter": "Carpenter",
-        "cat-delivery": "Delivery",
-        "cat-more": "And more...",
-      }
-    };
-
-    function toggleLang() {
-      currentLang = currentLang === "fr" ? "en" : "fr";
-      document.getElementById("lang-btn").textContent = currentLang === "en" ? "🌍 EN" : "🌍 FR";
-      document.documentElement.lang = currentLang;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        const val = i18n[currentLang][key];
-        if (val !== undefined) el.innerHTML = val;
-      });
-    }
+    document.getElementById('signup-form').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+  } catch (e) {
+    console.error(e);
+    err.textContent = tr('err-net');
+    reset();
+  }
+}
 </script>
-
 </body>
 </html>
